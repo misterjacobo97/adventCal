@@ -71,15 +71,21 @@ const DayThree = async() => {
 
 	const rucksacks = file.split('\r\n').map(bothComps => {
 		// separates into two equal length halfs
-		return [bothComps.slice(0, (bothComps.length - 1) / 2),bothComps.slice((bothComps.length - 1) / 2, bothComps.length - 1)]
+		return [bothComps.slice(0, (bothComps.length ) / 2),bothComps.slice((bothComps.length) / 2, bothComps.length )]
 	})
+
+	function letterCode(letter : string){
+		if(letter === letter.toLocaleLowerCase()){return letter.charCodeAt(0) - 96}
+		return letter.charCodeAt(0) - 38
+	};
 
 	const priorities = rucksacks.map(sack => {
 		for (const letter of sack[0]){
 			for (const compare of sack[1]){
+				
 				if (letter === compare){
-					if(letter === letter.toLocaleLowerCase()){return letter.charCodeAt(0) - 96}
-					return letter.charCodeAt(0) - 65
+					return letterCode(letter)
+
 				} 
 			}
 		}
@@ -96,4 +102,13 @@ const DayThree = async() => {
 
 }
 
-DayThree()
+const DayFour = async() => {
+	const file = await Bun.file('./src/data/dataDay4.txt').text()
+
+	const sectionPairs = file.split('\r\n').map(sections => { return sections.split(',')})
+
+	
+	console.log(sectionPairs)
+}
+
+DayFour()
