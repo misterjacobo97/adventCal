@@ -66,4 +66,34 @@ const DayTwo = async() => {
 	return finalScore()
 }
 
-DayTwo()
+const DayThree = async() => {
+	const file = await Bun.file('./src/data/dataDay3.txt').text()
+
+	const rucksacks = file.split('\r\n').map(bothComps => {
+		// separates into two equal length halfs
+		return [bothComps.slice(0, (bothComps.length - 1) / 2),bothComps.slice((bothComps.length - 1) / 2, bothComps.length - 1)]
+	})
+
+	const priorities = rucksacks.map(sack => {
+		for (const letter of sack[0]){
+			for (const compare of sack[1]){
+				if (letter === compare){
+					if(letter === letter.toLocaleLowerCase()){return letter.charCodeAt(0) - 96}
+					return letter.charCodeAt(0) - 65
+				} 
+			}
+		}
+	})
+
+	const total = () => {
+		let total = 0;
+
+		priorities.map(n => (n)? total += n : 0)
+
+		return total
+	}
+	console.log(total())
+
+}
+
+DayThree()
