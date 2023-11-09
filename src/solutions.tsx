@@ -1,7 +1,7 @@
 import axios from 'axios';
 // import file from './data/dataDay1.txt'
 
-const DayOne = async() => {
+const DayOne = async(part: number = 1) => {
 	const file = await Bun.file('./src/data/dataDay1.txt').text()
 
 	// console.log(file)
@@ -19,13 +19,22 @@ const DayOne = async() => {
 		return totalPerElf.sort((a,b) => b - a)
 	}
 
-	const greedyElf = sortedElfs()[0]
+	if (part === 1){
+		
+		console.log( sortedElfs()[0])
+		return sortedElfs()[0]
+	}
+	else if (part === 2){
+		
+		const topThree = sortedElfs().slice(0,3).reduce((cal, total) => total + cal)
 
-	console.log(greedyElf)
-	return greedyElf
+		console.log( topThree)
+		return topThree
+	}
+
 }
 
-const DayTwo = async() => {
+const DayTwo = async(part: number = 1) => {
 	const file = await Bun.file('./src/data/dataDay2.txt').text()
 
 	const pairsArr = file.split('\r\n').map(pair => pair.split(' '))
@@ -66,7 +75,7 @@ const DayTwo = async() => {
 	return finalScore()
 }
 
-const DayThree = async() => {
+const DayThree = async(part: number = 1) => {
 	const file = await Bun.file('./src/data/dataDay3.txt').text()
 
 	const rucksacks = file.split('\r\n').map(bothComps => {
@@ -102,13 +111,49 @@ const DayThree = async() => {
 
 }
 
-const DayFour = async() => {
+const DayFour = async(part: number = 1) => {
 	const file = await Bun.file('./src/data/dataDay4.txt').text()
 
+	// seapare the pair into arrays
 	const sectionPairs = file.split('\r\n').map(sections => { return sections.split(',')})
 
+	// convert all the numbers in the ranges
+	const converted = sectionPairs.map(ranges => {
+		const elf1 = ranges[0].split('-').map(rangeEnd => +rangeEnd);
+		const elf2 = ranges[1].split('-').map(rangeEnd => +rangeEnd);
+
+		return [elf1, elf2]
+	})
+
+	let overlaps = 0;
+
+	if (part === 1){		
+		// check if one range in inside the other range
+		converted.map(pairs => {
+			const elf1 = pairs[0]
+			const elf2 = pairs[1]
 	
-	console.log(sectionPairs)
+			if(elf1[0] >= elf2[0] && elf1[1] <= elf2[1]){overlaps += 1; console.log(elf1, ' in ', elf2)}
+			else if(elf2[0] >= elf1[0] && elf2[1] <= elf1[1]){overlaps += 1; console.log(elf2, ' in ', elf1)}
+		})
+
+	}
+	if (part === 2){
+		// check if one range overlaps the other
+		converted.map(pairs => {
+			const elf1 = pairs[0]
+			const elf2 = pairs[1]
+	
+			if(elf1[0] >= elf2[0] && elf1[0] <= elf2[1]){overlaps += 1; console.log(elf1, ' overlaps ', elf2)}
+			else if(elf2[0] >= elf1[0] && elf2[0] <= elf1[1]){overlaps += 1; console.log(elf2, ' overlaps ', elf1)}
+		})
+	}
+
+	console.log(overlaps)
+	return overlaps
+	
+
+
 }
 
-DayFour()
+DayOne(2)
