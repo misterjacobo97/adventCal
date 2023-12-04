@@ -1,10 +1,8 @@
-import axios from 'axios';
 // import file from './data/dataDay1.txt'
 
 const DayOne = async(part: number = 1) => {
 	const file = await Bun.file('./src/data/dataDay1.txt').text()
 
-	// console.log(file)
 	const calsArrays = file.toString().split('\n\n').map((nums) => nums.split('\n'));
 
 	const totalPerElf = calsArrays.map((calGroup) => {
