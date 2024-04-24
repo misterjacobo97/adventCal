@@ -1,5 +1,33 @@
 import data from "@Data/day1.txt";
 
+const part1 = () => {
+  const processedNums = data
+    // breaks each line into separate string
+    .split("\n")
+    // gets characters out of the string
+    .map((str) => {
+      const arr: number[] = [];
+
+      // Using for loop for (a-z):
+      for (let i = 97; i <= 122; i++) {
+        str = str.replaceAll(String.fromCharCode(i), "");
+      }
+
+      // Using for (A-Z)
+      for (let i = 65; i <= 90; i++) {
+        str = str.replaceAll(String.fromCharCode(i), "");
+      }
+      return str;
+    })
+    // take away middle numbers and covert to number
+    .map((arr) => +(arr[0] + arr[arr.length - 1]));
+
+  // sum all the nums up
+  const sum = processedNums.reduce((p, c) => p + c);
+
+  return sum;
+};
+
 const part2 = () => {
   const nums = [
     ["one", 1],
@@ -51,4 +79,4 @@ const part2 = () => {
 
   // console.log(formattedLines.reduce((p,n) =>  n + p))
 };
-part2();
+part1();
