@@ -79,4 +79,4 @@ const part2 = () => {
 
   // console.log(formattedLines.reduce((p,n) =>  n + p))
 };
-part1();
+part2();
