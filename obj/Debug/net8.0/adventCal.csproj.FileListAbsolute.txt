@@ -1,0 +1,15 @@
+D:\Project\adventCal\bin\Debug\net8.0\adventCal.exe
+D:\Project\adventCal\bin\Debug\net8.0\adventCal.deps.json
+D:\Project\adventCal\bin\Debug\net8.0\adventCal.runtimeconfig.json
+D:\Project\adventCal\bin\Debug\net8.0\adventCal.dll
+D:\Project\adventCal\bin\Debug\net8.0\adventCal.pdb
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.AssemblyInfoInputs.cache
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.AssemblyInfo.cs
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.csproj.CoreCompileInputs.cache
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.sourcelink.json
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.dll
+D:\Project\adventCal\obj\Debug\net8.0\refint\adventCal.dll
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.pdb
+D:\Project\adventCal\obj\Debug\net8.0\adventCal.genruntimeconfig.cache
+D:\Project\adventCal\obj\Debug\net8.0\ref\adventCal.dll
