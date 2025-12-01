@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+314e655aba00fbff54a9c316996924c5e34d3151")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1122f266479685e7d94ecad49220901a64ae8a58")]
 [assembly: System.Reflection.AssemblyProductAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
