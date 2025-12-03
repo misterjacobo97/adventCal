@@ -1,5 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using adventCal.Challenges;
 
-using Puzzles;
+new Day2().Two();
 
-new Day7().one();
