@@ -1,4 +1,4 @@
 ﻿using adventCal.Challenges;
 
-new Day2().Two();
+new Day3().Two();
 

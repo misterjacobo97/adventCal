@@ -45,11 +45,6 @@ namespace adventCal.Challenges {
              * at least twice. So, 12341234 (1234 two times), 123123123 (123 three times), 
              * 1212121212 (12 five times), and 1111111 (1 seven times) are all invalid IDs.
              */
-
-            List<double> allNums = new();
-            List<double> repeatingNums = new();
-            List<List<string>> repeatingNumsArr = new();
-
             foreach (string[] range in data) {
                 // loop through all IDs in range
                 double first = double.Parse(range[0]);
@@ -58,7 +53,6 @@ namespace adventCal.Challenges {
                 for (double i = first; i <= last; i++) {
                     if (i < 11) continue; // no repeats prior to this
 
-                    allNums.Add(i);
                     string current = i.ToString();
 
                     // loop and find each sub number that is as long as a half
@@ -80,9 +74,6 @@ namespace adventCal.Challenges {
                         if (nums.Count() > 1 && nums.Skip(1).All(o => o == nums.First())) {
                             // if all match, its invalid ID
                             //Console.WriteLine($"All match: [ {string.Join(", ", nums.ToArray())} ] - adding {i} to result");
-
-                            repeatingNums.Add(i);
-                            repeatingNumsArr.Add(nums);
                             result += i;
                             break;
                         }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87c2d5e77873086abc1ef2cb184b105f07c87330")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc60b8d026f8bb18af38b95befc3b1b4fc3280d2")]
 [assembly: System.Reflection.AssemblyProductAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("adventCal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
